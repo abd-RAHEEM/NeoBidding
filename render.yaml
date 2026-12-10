@@ -1,11 +1,11 @@
 # =============================================================================
-# Render Blueprint Configuration (render.yaml)
-# British Auction RFQ System
+# Render Blueprint Configuration (render.yaml) — 100% Free Tier
+# British Auction RFQ System (NeoBidding)
 # =============================================================================
 
 services:
   # ---------------------------------------------------------------------------
-  # 1. FastAPI Backend Web Service
+  # 1. FastAPI Backend Web Service (Free Plan)
   # ---------------------------------------------------------------------------
   - type: web
     name: rfq-backend
@@ -13,8 +13,7 @@ services:
     region: oregon
     plan: free
     buildCommand: pip install -r backend/requirements.txt
-    preDeployCommand: cd backend && alembic upgrade head
-    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    startCommand: cd backend && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/v1/health
     envVars:
       - key: PYTHON_VERSION
@@ -22,11 +21,11 @@ services:
       - key: PYTHONPATH
         value: backend
       - key: DATABASE_URL
-        sync: false # Set to your Neon PostgreSQL connection string
+        sync: false # Paste your Neon PostgreSQL pooled connection string
       - key: REDIS_URL
-        sync: false # Set to your Upstash Redis rediss:// string
+        sync: false # Paste your Upstash Redis rediss:// connection string
       - key: CORS_ORIGIN
-        sync: false # Set to your deployed frontend URL (e.g., https://rfq-frontend.onrender.com)
+        sync: false # Set to your deployed frontend URL (e.g. https://rfq-frontend.onrender.com)
       - key: DEMO_GUARD_ENABLED
         value: "true"
       - key: CELERY_BEAT_INTERVAL_SECONDS
@@ -35,55 +34,7 @@ services:
         value: "420"
 
   # ---------------------------------------------------------------------------
-  # 2. Celery Worker (Background Worker for asynchronous auction tasks)
-  # ---------------------------------------------------------------------------
-  - type: worker
-    name: rfq-celery-worker
-    runtime: python
-    region: oregon
-    plan: starter
-    buildCommand: pip install -r backend/requirements.txt
-    startCommand: cd backend && celery -A app.core.celery_app.celery_app worker -l info
-    envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.8
-      - key: PYTHONPATH
-        value: backend
-      - key: DATABASE_URL
-        sync: false
-      - key: REDIS_URL
-        sync: false
-      - key: DEMO_GUARD_ENABLED
-        value: "true"
-      - key: IDLE_PAUSE_SECONDS
-        value: "420"
-
-  # ---------------------------------------------------------------------------
-  # 3. Celery Beat (Periodic scheduler for auction auto-finalization)
-  # ---------------------------------------------------------------------------
-  - type: worker
-    name: rfq-celery-beat
-    runtime: python
-    region: oregon
-    plan: starter
-    buildCommand: pip install -r backend/requirements.txt
-    startCommand: cd backend && celery -A app.core.celery_app.celery_app beat -l info
-    envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.8
-      - key: PYTHONPATH
-        value: backend
-      - key: DATABASE_URL
-        sync: false
-      - key: REDIS_URL
-        sync: false
-      - key: DEMO_GUARD_ENABLED
-        value: "true"
-      - key: CELERY_BEAT_INTERVAL_SECONDS
-        value: "30"
-
-  # ---------------------------------------------------------------------------
-  # 4. React Frontend (Static Site)
+  # 2. React Frontend (Static Site — Free)
   # ---------------------------------------------------------------------------
   - type: web
     name: rfq-frontend
@@ -96,6 +47,6 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_BASE_URL
-        sync: false # Set to https://rfq-backend.onrender.com/api/v1
+        sync: false # Set to https://rfq-backend.onrender.com/api/v1 (your actual backend URL)
       - key: VITE_DEMO_GUARD
         value: "true"
