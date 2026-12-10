@@ -10,10 +10,12 @@ import { SupplierRankingTab } from '../components/rfq/SupplierRankingTab';
 import { BidHistoryTab } from '../components/rfq/BidHistoryTab';
 import { ActivityLog } from '../components/rfq/ActivityLog';
 import { BidForm } from '../components/rfq/BidForm';
+import { useSessionGuard } from '../context/SessionGuardContext';
 
 export const AuctionDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const [activeTab, setActiveTab] = useState<'RANKING' | 'HISTORY'>('RANKING');
+  const { isPollingAllowed } = useSessionGuard();
 
   const {
     data: rfq,
@@ -23,8 +25,8 @@ export const AuctionDetailPage: React.FC = () => {
   } = useQuery({
     queryKey: ['rfq', id],
     queryFn: () => fetchRfqDetail(id!),
-    enabled: !!id,
-    refetchInterval: 3000, // 3-second auto-poll
+    enabled: !!id && isPollingAllowed,
+    refetchInterval: isPollingAllowed ? 3000 : false, // 3-second auto-poll while session active
   });
 
   if (isLoading) {

@@ -1,4 +1,13 @@
 let serverClockOffsetMs = 0;
+let activeWorkspaceId: string | null = null;
+
+export function setActiveWorkspaceId(workspaceId: string | null): void {
+  activeWorkspaceId = workspaceId;
+}
+
+export function getActiveWorkspaceId(): string | null {
+  return activeWorkspaceId;
+}
 
 export function updateServerTimeOffset(serverTimeIso: string): void {
   try {
@@ -55,6 +64,9 @@ export async function apiRequest<T>(
 
   if (!headers.has('Content-Type') && options.body && typeof options.body === 'string') {
     headers.set('Content-Type', 'application/json');
+  }
+  if (activeWorkspaceId && !headers.has('X-Workspace-Id')) {
+    headers.set('X-Workspace-Id', activeWorkspaceId);
   }
 
   const response = await fetch(url, {

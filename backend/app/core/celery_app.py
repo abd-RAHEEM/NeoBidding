@@ -18,9 +18,9 @@ try:
         "timezone": "UTC",
         "enable_utc": True,
         "beat_schedule": {
-            "finalize_due_auctions_every_5s": {
+            "finalize_due_auctions": {
                 "task": "app.services.tasks.finalize_due_auctions",
-                "schedule": 5.0,  # runs every 5 seconds
+                "schedule": settings.CELERY_BEAT_INTERVAL_SECONDS,
             },
         },
     }

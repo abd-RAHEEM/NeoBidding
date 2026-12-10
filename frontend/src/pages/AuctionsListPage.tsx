@@ -5,15 +5,18 @@ import type { RfqSummary } from '../api/types';
 import { RfqCard } from '../components/rfq/RfqCard';
 import { RfqFilter } from '../components/rfq/RfqFilter';
 import { Link } from 'react-router-dom';
+import { useSessionGuard } from '../context/SessionGuardContext';
 
 export const AuctionsListPage: React.FC = () => {
   const [status, setStatus] = useState<string>('ALL');
   const [search, setSearch] = useState<string>('');
+  const { isPollingAllowed } = useSessionGuard();
 
   const { data: rawRfqs, isLoading, error } = useQuery({
     queryKey: ['rfqs', status, search],
     queryFn: () => fetchRfqs({ status, search }),
-    refetchInterval: 3000, // 3-second auto-refresh
+    enabled: isPollingAllowed,
+    refetchInterval: isPollingAllowed ? 3000 : false, // 3-second auto-refresh while session active
   });
 
   const rfqs: RfqSummary[] = Array.isArray(rawRfqs)

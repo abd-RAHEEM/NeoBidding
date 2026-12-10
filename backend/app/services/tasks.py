@@ -3,10 +3,12 @@ from typing import Optional
 from sqlalchemy import or_, select
 
 from app.core.celery_app import celery_app
+from app.core.config import settings
 from app.db.session import SessionLocal
 from app.models.entities import RFQ
 from app.models.enums import AuctionStatus
 from app.services.auction_engine import derive_status
+from app.services.demo_service import is_session_recently_active
 from app.services.lifecycle_service import ensure_lifecycle_events
 
 try:
@@ -54,8 +56,11 @@ def run_sweeper(db_session=None, current_time: Optional[datetime] = None) -> int
                 forced_close_time=rfq.forced_close_time,
                 now=now,
             )
+            close_dt = rfq.current_close_time
+            if close_dt.tzinfo is None:
+                close_dt = close_dt.replace(tzinfo=timezone.utc)
             # Process if status changed or close time reached
-            if derived != rfq.status or now >= rfq.current_close_time:
+            if derived != rfq.status or now >= close_dt:
                 ensure_lifecycle_events(rfq, now, session)
                 processed_count += 1
 
@@ -72,7 +77,16 @@ def run_sweeper(db_session=None, current_time: Optional[datetime] = None) -> int
 
 @celery_app.task(name="app.services.tasks.finalize_due_auctions")
 def finalize_due_auctions() -> int:
-    """Periodic celery task running every 5 seconds."""
+    """Periodic celery task; pauses DB sweeping when idle in DEMO_GUARD_ENABLED mode."""
+    if settings.DEMO_GUARD_ENABLED:
+        session = SessionLocal()
+        try:
+            if not is_session_recently_active(
+                session, max_idle_seconds=settings.IDLE_PAUSE_SECONDS
+            ):
+                return 0
+        finally:
+            session.close()
     return run_sweeper()
 
 

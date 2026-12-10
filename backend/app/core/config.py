@@ -67,5 +67,10 @@ class Settings:
         if origin.strip()
     ]
 
+    # Deployment / Free-Tier Demo Guard Settings
+    DEMO_GUARD_ENABLED: bool = os.getenv("DEMO_GUARD_ENABLED", "false").lower() == "true"
+    CELERY_BEAT_INTERVAL_SECONDS: float = float(os.getenv("CELERY_BEAT_INTERVAL_SECONDS", "5.0"))
+    IDLE_PAUSE_SECONDS: int = int(os.getenv("IDLE_PAUSE_SECONDS", "420"))
+
 
 settings = Settings()

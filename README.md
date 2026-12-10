@@ -3,6 +3,8 @@
 > **Full-Stack British Reverse Auction engine for enterprise procurement and carrier freight bidding.**  
 > **Developed by [Abdul Raheem](https://github.com/abd-RAHEEM)**
 
+[![Backend Tests](https://img.shields.io/badge/backend%20tests-57%20passed-0B6E4F?style=for-the-badge&logo=pytest)](backend/tests/)
+[![Frontend Tests](https://img.shields.io/badge/frontend%20tests-15%20passed-0B6E4F?style=for-the-badge&logo=vitest)](frontend/src/test/)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](frontend/)
@@ -245,11 +247,21 @@ npm run dev --prefix frontend
 
 ---
 
+## 🛡️ Cloud Session Guard & Workspace Isolation
+
+For public cloud deployments, NeoBidding includes an optional **Session Guard** (`VITE_DEMO_GUARD=true` on the frontend, `DEMO_GUARD_ENABLED=true` on the backend) to keep hosted instances within cloud resource limits:
+
+- **Workspace Mode Selection:** Visitors choose between **Explore Demonstration** (`POST /api/v1/session/mode` with `{"mode": "demo"}`, seeding 5 lifecycle-spanning RFQs and 5 carriers in a single batched commit) or **Use for Your Own** (`{"mode": "own"}`, starting with an isolated clean ledger).
+- **Multi-Tenant Workspace Isolation (`X-Workspace-Id`):** Requests carry `X-Workspace-Id` (`demo` or `own-<id>`), isolating `GET /api/v1/rfqs` and `POST /api/v1/rfqs` via `workspace_rfqs` so Demo and Own sessions never collide across tabs or users.
+- **Wall-Clock Multi-Tab Timer:** Session state is synchronized across tabs and page reloads via `localStorage` (`5-minute` active window + `1-minute` closing grace reminder), pausing React Query polling (`refetchInterval`) and backend sweeps (`IDLE_PAUSE_SECONDS`, `CELERY_BEAT_INTERVAL_SECONDS`) once expired.
+
+---
+
 ## 🧪 Automated Testing Suites
 
 Both backend and frontend feature comprehensive test suites validating business invariants:
 
-### Backend Test Matrix (Pytest — 54 Passed)
+### Backend Test Matrix (Pytest — 57 Passed)
 ```powershell
 $env:PYTHONPATH="backend"
 pytest backend/tests -v
@@ -259,6 +271,7 @@ pytest backend/tests -v
 - `test_concurrency.py`: High-concurrency sub-second simultaneous bid submissions.
 - `test_db_constraints.py`: Strict database check constraints and foreign key integrity.
 - `test_idempotency.py`: Distributed idempotency key collision and replay verification.
+- `test_session_guard.py`: Demo vs. clean own-workspace isolation, heartbeat, and session guard endpoints.
 - `test_state_machine.py`: Complete 13-step auction lifecycle transitions (`DRAFT` $\to$ `OPEN` $\to$ `ACTIVE` $\to$ `CLOSED`).
 
 ### Frontend Test Matrix (Vitest — 15 Passed)

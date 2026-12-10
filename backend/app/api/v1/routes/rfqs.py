@@ -8,6 +8,7 @@ from sqlalchemy import case, func, literal, or_, select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_clock, get_db
+from app.services.demo_service import assign_rfq_workspace, get_workspace_rfq_ids
 from app.models.entities import (
     AuctionEvent,
     Bid,
@@ -57,6 +58,7 @@ router = APIRouter()
 @router.post("/rfqs", response_model=RFQDetailResponse, status_code=status.HTTP_201_CREATED, tags=["RFQs"])
 def create_rfq(
     payload: RFQCreate,
+    x_workspace_id: Optional[str] = Header(None, alias="X-Workspace-Id"),
     db: Session = Depends(get_db),
     clock: Clock = Depends(get_clock),
 ):
@@ -156,6 +158,9 @@ def create_rfq(
     db.commit()
     db.refresh(rfq)
 
+    if isinstance(x_workspace_id, str) and x_workspace_id:
+        assign_rfq_workspace(db, rfq.id, x_workspace_id)
+
     # Return full detail
     return get_rfq_detail_response(rfq.id, db, clock)
 
@@ -166,6 +171,7 @@ def list_rfqs(
     q: Optional[str] = Query(None, description="Search by name or reference_id"),
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=100),
+    x_workspace_id: Optional[str] = Header(None, alias="X-Workspace-Id"),
     db: Session = Depends(get_db),
     clock: Clock = Depends(get_clock),
 ):
@@ -183,6 +189,13 @@ def list_rfqs(
     )
 
     query = select(RFQ)
+
+    # Isolate workspace if X-Workspace-Id header is provided (Demo vs. Own)
+    if isinstance(x_workspace_id, str) and x_workspace_id:
+        ws_ids = get_workspace_rfq_ids(db, x_workspace_id)
+        if not ws_ids:
+            return RFQListResponse(items=[], total=0, page=page, page_size=page_size, server_time=now)
+        query = query.where(RFQ.id.in_(ws_ids))
 
     # Filter by q
     if q:

@@ -1,10 +1,18 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useServerClock } from '../../hooks/useServerClock';
+import { useSessionGuard } from '../../context/SessionGuardContext';
+
+function formatSessionCountdown(totalSeconds: number): string {
+  const mins = Math.floor(totalSeconds / 60);
+  const secs = totalSeconds % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
 
 export const Header: React.FC = () => {
   const location = useLocation();
   const { utcString } = useServerClock();
+  const { isGuardEnabled, phase, remainingSeconds, mode } = useSessionGuard();
 
   return (
     <header className="border-b border-hairline bg-surface sticky top-0 z-50 shadow-subtle">
@@ -29,12 +37,28 @@ export const Header: React.FC = () => {
           </Link>
         </div>
 
-        {/* Server Clock Sync */}
-        <div className="hidden md:flex items-center space-x-2 px-3 py-1 rounded-full bg-bg border border-hairline">
-          <span className="w-2 h-2 rounded-full bg-accent-green animate-pulse" />
-          <span className="text-xs font-mono text-muted tracking-tight">
-            SERVER CLOCK: <strong className="text-ink font-semibold tabular-nums">{utcString}</strong>
-          </span>
+        {/* Server Clock Sync + Optional Session Guard Timer */}
+        <div className="hidden md:flex items-center space-x-2">
+          <div className="flex items-center space-x-2 px-3 py-1 rounded-full bg-bg border border-hairline">
+            <span className="w-2 h-2 rounded-full bg-accent-green animate-pulse" />
+            <span className="text-xs font-mono text-muted tracking-tight">
+              SERVER CLOCK: <strong className="text-ink font-semibold tabular-nums">{utcString}</strong>
+            </span>
+          </div>
+
+          {isGuardEnabled && (phase === 'active' || phase === 'grace') && (
+            <div
+              className={`flex items-center space-x-1.5 px-3 py-1 rounded-full border text-xs font-mono font-semibold tabular-nums ${
+                phase === 'grace'
+                  ? 'bg-accent-brick/10 border-accent-brick/40 text-accent-brick animate-pulse'
+                  : 'bg-accent-amber/10 border-accent-amber/30 text-accent-amber'
+              }`}
+              title={`Active ${mode === 'demo' ? 'Demo' : 'Own'} Session`}
+            >
+              <span>{phase === 'grace' ? 'CLOSING IN:' : 'SESSION:'}</span>
+              <span>{formatSessionCountdown(remainingSeconds)}</span>
+            </div>
+          )}
         </div>
 
         {/* Navigation */}
