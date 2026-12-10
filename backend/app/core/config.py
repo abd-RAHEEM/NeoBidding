@@ -17,14 +17,16 @@ else:
 
 def normalize_database_url(url: str | None) -> str:
     """
-    Ensure PostgreSQL connection strings are compatible with SQLAlchemy and psycopg2.
-    Translates legacy postgres:// scheme (commonly provided by cloud hosts like Neon/Render)
-    to postgresql://.
+    Ensure PostgreSQL connection strings are compatible with SQLAlchemy 2.x and psycopg2-binary.
+    Translates postgres:// and bare postgresql:// schemes to postgresql+psycopg2://
+    (SQLAlchemy 2.1+ defaults bare postgresql:// to psycopg3 unless +psycopg2 is specified).
     """
     if not url:
         return "sqlite:///./rfq.db"
     if url.startswith("postgres://"):
-        return url.replace("postgres://", "postgresql://", 1)
+        return url.replace("postgres://", "postgresql+psycopg2://", 1)
+    if url.startswith("postgresql://"):
+        return url.replace("postgresql://", "postgresql+psycopg2://", 1)
     return url
 
 
