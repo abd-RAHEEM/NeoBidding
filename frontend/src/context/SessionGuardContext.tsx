@@ -79,6 +79,14 @@ function writeStoredSession(session: StoredGuardSession): void {
   }
 }
 
+function clearStoredSession(): void {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 function computePhaseState(session: StoredGuardSession | null): {
   phase: GuardPhase;
   remainingSeconds: number;
@@ -113,6 +121,13 @@ export const SessionGuardProvider: React.FC<{ children: React.ReactNode }> = ({ 
     if (!isGuardEnabled) return null;
     const s = readStoredSession();
     if (s) {
+      // If a previous session already expired before this tab/browser was opened,
+      // clear it so the user starts fresh from the initial mode-selection modal.
+      if (computePhaseState(s).phase === 'expired') {
+        clearStoredSession();
+        setActiveWorkspaceId(null);
+        return null;
+      }
       setActiveWorkspaceId(s.workspaceId);
     }
     return s;
@@ -204,6 +219,9 @@ export const SessionGuardProvider: React.FC<{ children: React.ReactNode }> = ({ 
     const handleStorage = (e: StorageEvent) => {
       if (e.key !== STORAGE_KEY) return;
       const updated = readStoredSession();
+      if (!updated && endNotifiedRef.current) {
+        return;
+      }
       setStoredSession(updated);
       syncFromSession(updated);
       queryClient.invalidateQueries({ queryKey: ['rfqs'] });
