@@ -38,7 +38,7 @@ const AppShell: React.FC = () => {
             </Routes>
           </ErrorBoundary>
         </main>
-        <footer className="border-t border-hairline py-4 bg-surface text-center text-xs font-mono text-muted">
+        <footer className="border-t border-hairline py-4 px-4 bg-surface text-center text-xs font-mono text-muted">
           NeoBidding: British Auction RFQ System • Developed by Abdul Raheem
         </footer>
       </div>

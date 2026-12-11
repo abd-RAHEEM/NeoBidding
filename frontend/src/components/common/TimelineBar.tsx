@@ -33,8 +33,8 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
   const isExtended = new Date(currentCloseTime).getTime() > new Date(startTime).getTime();
 
   return (
-    <div className={`bg-surface p-4 rounded border border-hairline shadow-subtle ${className}`}>
-      <div className="flex items-center justify-between text-xs font-mono mb-2">
+    <div className={`bg-surface p-3.5 sm:p-4 rounded border border-hairline shadow-subtle ${className}`}>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs font-mono mb-2">
         <div className="flex items-center gap-2">
           <span className="text-muted uppercase tracking-wider font-semibold">
             Auction Timeline & Guardrails
@@ -63,7 +63,7 @@ export const TimelineBar: React.FC<TimelineBarProps> = ({
       </div>
 
       {/* Timeline Markers */}
-      <div className="grid grid-cols-3 gap-2 mt-2 text-[11px] font-mono">
+      <div className="grid grid-cols-3 gap-1.5 sm:gap-2 mt-2 text-[10px] sm:text-[11px] font-mono">
         <div>
           <span className="text-muted block text-[10px] uppercase">Bid Start</span>
           <span className="font-semibold text-ink">{formatUtcTime(startTime)}</span>

@@ -173,9 +173,9 @@ export const CreateRfqPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="mb-6">
-        <h1 className="text-3xl font-serif font-bold text-ink tracking-tight">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
+      <div className="mb-5 sm:mb-6">
+        <h1 className="text-2xl sm:text-3xl font-serif font-bold text-ink tracking-tight">
           Configure New RFQ Auction
         </h1>
         <p className="text-sm text-muted mt-1">
@@ -185,7 +185,7 @@ export const CreateRfqPage: React.FC = () => {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Section 1: General Info */}
-        <div className="bg-surface border border-hairline rounded p-5 shadow-subtle space-y-4">
+        <div className="bg-surface border border-hairline rounded p-4 sm:p-5 shadow-subtle space-y-4">
           <h2 className="text-xs font-mono font-bold text-ink uppercase tracking-wider border-b border-hairline pb-2">
             1. RFQ Specification & Route
           </h2>
@@ -261,7 +261,7 @@ export const CreateRfqPage: React.FC = () => {
         </div>
 
         {/* Section 2: Auction Schedule & Time Caps */}
-        <div className="bg-surface border border-hairline rounded p-5 shadow-subtle space-y-4">
+        <div className="bg-surface border border-hairline rounded p-4 sm:p-5 shadow-subtle space-y-4">
           <h2 className="text-xs font-mono font-bold text-ink uppercase tracking-wider border-b border-hairline pb-2">
             2. Auction Schedule & Guardrail Caps
           </h2>
@@ -310,8 +310,8 @@ export const CreateRfqPage: React.FC = () => {
         </div>
 
         {/* Section 3: British Auction Engine */}
-        <div className="bg-surface border border-hairline rounded p-5 shadow-subtle space-y-4">
-          <div className="flex items-center justify-between border-b border-hairline pb-3">
+        <div className="bg-surface border border-hairline rounded p-4 sm:p-5 shadow-subtle space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-hairline pb-3">
             <div>
               <h2 className="text-xs font-mono font-bold text-ink uppercase tracking-wider">
                 3. British Anti-Sniping Configuration
@@ -410,7 +410,7 @@ export const CreateRfqPage: React.FC = () => {
         </div>
 
         {/* Section 4: Carrier Invitation (Multi-select) */}
-        <div className="bg-surface border border-hairline rounded p-5 shadow-subtle space-y-4">
+        <div className="bg-surface border border-hairline rounded p-4 sm:p-5 shadow-subtle space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-hairline pb-2">
             <div>
               <h2 className="text-xs font-mono font-bold text-ink uppercase tracking-wider">
@@ -488,18 +488,18 @@ export const CreateRfqPage: React.FC = () => {
         )}
 
         {/* Submit Bar */}
-        <div className="flex items-center justify-end space-x-3 pt-2">
+        <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 sm:gap-3 pt-2">
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="px-4 py-2 rounded text-xs font-mono text-muted hover:text-ink hover:bg-bg transition-colors"
+            className="px-4 py-2.5 sm:py-2 rounded text-xs font-mono text-muted hover:text-ink hover:bg-bg transition-colors text-center"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={isSubmitting || selectedSupplierIds.length === 0}
-            className="px-6 py-2.5 rounded text-xs font-mono font-bold uppercase tracking-wider text-white bg-accent-orange hover:bg-accent-orange/90 transition-all disabled:bg-muted/40 disabled:cursor-not-allowed shadow-sm"
+            className="px-6 py-3 sm:py-2.5 rounded text-xs font-mono font-bold uppercase tracking-wider text-white bg-accent-orange hover:bg-accent-orange/90 transition-all disabled:bg-muted/40 disabled:cursor-not-allowed shadow-sm"
           >
             {isSubmitting ? 'Publishing RFQ...' : 'Publish RFQ Auction'}
           </button>

@@ -58,7 +58,7 @@ export const Countdown: React.FC<CountdownProps> = ({
   }
 
   return (
-    <div className={`inline-flex items-center gap-2 ${className}`}>
+    <div className={`inline-flex flex-wrap items-center gap-2 ${className}`}>
       {isInTriggerWindow && (
         <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider uppercase bg-accent-orange/15 text-accent-orange border border-accent-orange/30 animate-pulse">
           Trigger Window

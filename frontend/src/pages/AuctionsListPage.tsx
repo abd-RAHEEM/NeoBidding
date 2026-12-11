@@ -26,11 +26,11 @@ export const AuctionsListPage: React.FC = () => {
     : [];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
       {/* Top Ledger Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 sm:mb-6">
         <div>
-          <h1 className="text-3xl font-serif font-bold text-ink tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-ink tracking-tight">
             Auctions Ledger
           </h1>
           <p className="text-sm text-muted mt-1">
@@ -40,7 +40,7 @@ export const AuctionsListPage: React.FC = () => {
         <div className="flex items-center space-x-2">
           <Link
             to="/rfqs/new"
-            className="px-4 py-2 rounded text-xs font-mono font-semibold bg-accent-orange text-white hover:bg-accent-orange/90 transition-all shadow-sm flex items-center space-x-1.5"
+            className="w-full sm:w-auto justify-center px-4 py-2.5 sm:py-2 rounded text-xs font-mono font-semibold bg-accent-orange text-white hover:bg-accent-orange/90 transition-all shadow-sm flex items-center space-x-1.5"
           >
             <span>+</span>
             <span>Create New RFQ</span>

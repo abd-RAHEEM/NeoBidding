@@ -16,17 +16,17 @@ export const Header: React.FC = () => {
 
   return (
     <header className="border-b border-hairline bg-surface sticky top-0 z-50 shadow-subtle">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
         {/* Brand */}
-        <div className="flex items-center space-x-3">
-          <Link to="/" className="flex items-center space-x-2 group">
-            <span className="text-xl">⚖️</span>
-            <div>
+        <div className="flex items-center space-x-2 sm:space-x-3 min-w-0">
+          <Link to="/" className="flex items-center space-x-1.5 sm:space-x-2 group min-w-0">
+            <span className="text-lg sm:text-xl shrink-0">⚖️</span>
+            <div className="min-w-0">
               <div className="flex items-center space-x-2">
-                <span className="font-serif text-xl font-bold tracking-tight text-ink group-hover:text-accent-orange transition-colors">
+                <span className="font-serif text-lg sm:text-xl font-bold tracking-tight text-ink group-hover:text-accent-orange transition-colors truncate">
                   NEOBIDDING
                 </span>
-                <span className="text-[10px] uppercase font-mono tracking-widest px-1.5 py-0.5 rounded bg-ink/5 text-muted border border-hairline">
+                <span className="hidden sm:inline-block text-[10px] uppercase font-mono tracking-widest px-1.5 py-0.5 rounded bg-ink/5 text-muted border border-hairline">
                   Trading Desk
                 </span>
               </div>
@@ -62,10 +62,10 @@ export const Header: React.FC = () => {
         </div>
 
         {/* Navigation */}
-        <nav className="flex items-center space-x-2">
+        <nav className="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
           <Link
             to="/"
-            className={`px-3 py-1.5 rounded text-xs font-mono font-medium transition-all ${
+            className={`px-2.5 sm:px-3 py-1.5 rounded text-xs font-mono font-medium transition-all ${
               location.pathname === '/'
                 ? 'bg-ink text-surface shadow-sm'
                 : 'text-muted hover:text-ink hover:bg-bg'
@@ -75,7 +75,7 @@ export const Header: React.FC = () => {
           </Link>
           <Link
             to="/rfqs/new"
-            className={`px-3.5 py-1.5 rounded text-xs font-mono font-semibold transition-all inline-flex items-center space-x-1.5 ${
+            className={`px-2.5 sm:px-3.5 py-1.5 rounded text-xs font-mono font-semibold transition-all inline-flex items-center space-x-1 sm:space-x-1.5 whitespace-nowrap ${
               location.pathname === '/rfqs/new'
                 ? 'bg-accent-orange text-white shadow-sm'
                 : 'bg-accent-orange/10 text-accent-orange hover:bg-accent-orange hover:text-white'
@@ -85,6 +85,30 @@ export const Header: React.FC = () => {
             <span>Create RFQ</span>
           </Link>
         </nav>
+      </div>
+
+      {/* Mobile Server Clock & Session Timer Strip */}
+      <div className="md:hidden border-t border-hairline/70 bg-bg/60 px-3 py-1.5 flex items-center justify-between gap-2 text-[11px] font-mono">
+        <div className="flex items-center space-x-1.5 min-w-0">
+          <span className="w-1.5 h-1.5 rounded-full bg-accent-green animate-pulse shrink-0" />
+          <span className="text-muted truncate">
+            UTC: <strong className="text-ink font-semibold tabular-nums">{utcString}</strong>
+          </span>
+        </div>
+
+        {isGuardEnabled && (phase === 'active' || phase === 'grace') && (
+          <div
+            className={`flex items-center space-x-1 px-2 py-0.5 rounded-full border text-[10px] font-mono font-semibold tabular-nums shrink-0 ${
+              phase === 'grace'
+                ? 'bg-accent-brick/10 border-accent-brick/40 text-accent-brick animate-pulse'
+                : 'bg-accent-amber/10 border-accent-amber/30 text-accent-amber'
+            }`}
+            title={`Active ${mode === 'demo' ? 'Demo' : 'Own'} Session`}
+          >
+            <span>{phase === 'grace' ? 'CLOSING:' : 'SESSION:'}</span>
+            <span>{formatSessionCountdown(remainingSeconds)}</span>
+          </div>
+        )}
       </div>
     </header>
   );

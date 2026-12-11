@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { Bid, Currency as CurrencyType } from '../../api/types';
 import { Currency } from '../common/Currency';
+import { useIsMobile } from '../../hooks/useIsMobile';
 
 interface BidHistoryTabProps {
   bids: Bid[];
@@ -12,6 +13,7 @@ export const BidHistoryTab: React.FC<BidHistoryTabProps> = ({
   currency,
 }) => {
   const [sortBy, setSortBy] = useState<'PRICE' | 'TIME'>('TIME');
+  const isMobile = useIsMobile();
 
   const safeBids = Array.isArray(bids) ? bids : [];
   const sortedBids = [...safeBids].sort((a, b) => {
@@ -25,15 +27,15 @@ export const BidHistoryTab: React.FC<BidHistoryTabProps> = ({
   return (
     <div className="space-y-3">
       {/* Controls */}
-      <div className="flex items-center justify-between text-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
         <span className="font-mono text-muted">
           Showing <strong className="text-ink font-semibold">{bids.length}</strong> submitted quotes
         </span>
-        <div className="flex items-center space-x-1 bg-surface border border-hairline p-0.5 rounded">
+        <div className="flex items-center space-x-1 bg-surface border border-hairline p-0.5 rounded w-full sm:w-auto">
           <button
             type="button"
             onClick={() => setSortBy('TIME')}
-            className={`px-2.5 py-1 rounded text-xs font-mono transition-colors ${
+            className={`flex-1 sm:flex-none px-2.5 py-1.5 sm:py-1 rounded text-[11px] sm:text-xs font-mono transition-colors whitespace-nowrap ${
               sortBy === 'TIME'
                 ? 'bg-ink text-surface font-semibold shadow-sm'
                 : 'text-muted hover:text-ink'
@@ -44,7 +46,7 @@ export const BidHistoryTab: React.FC<BidHistoryTabProps> = ({
           <button
             type="button"
             onClick={() => setSortBy('PRICE')}
-            className={`px-2.5 py-1 rounded text-xs font-mono transition-colors ${
+            className={`flex-1 sm:flex-none px-2.5 py-1.5 sm:py-1 rounded text-[11px] sm:text-xs font-mono transition-colors whitespace-nowrap ${
               sortBy === 'PRICE'
                 ? 'bg-ink text-surface font-semibold shadow-sm'
                 : 'text-muted hover:text-ink'
@@ -55,8 +57,70 @@ export const BidHistoryTab: React.FC<BidHistoryTabProps> = ({
         </div>
       </div>
 
-      {/* Table */}
-      <div className="overflow-x-auto border border-hairline rounded bg-surface shadow-subtle">
+      {isMobile ? (
+        <div className="space-y-2.5">
+          {sortedBids.length === 0 ? (
+            <div className="py-8 px-4 text-center font-mono text-xs text-muted border border-hairline rounded bg-surface shadow-subtle">
+              No bids have been submitted yet.
+            </div>
+          ) : (
+            sortedBids.map((bid, index) => (
+              <div
+                key={bid.id}
+                className="p-3.5 rounded border border-hairline bg-surface shadow-subtle space-y-2.5"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-mono text-muted block">Quote #{index + 1}</span>
+                    <div className="font-semibold text-sm text-ink break-words">
+                      {bid.carrier_name}
+                    </div>
+                  </div>
+                  <div className="text-right shrink-0">
+                    <span className="text-[10px] font-mono text-muted uppercase block">Total</span>
+                    <span className="font-mono font-bold text-base text-ink">
+                      <Currency amount={bid.total_price} currency={currency} />
+                    </span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 p-2 rounded bg-bg/50 border border-hairline/60 text-[11px] font-mono">
+                  <div>
+                    <span className="text-[10px] text-muted uppercase block">Freight</span>
+                    <span className="font-semibold text-ink">
+                      <Currency amount={bid.freight_charges} currency={currency} />
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-[10px] text-muted uppercase block">Origin</span>
+                    <span className="font-semibold text-ink">
+                      <Currency amount={bid.origin_charges} currency={currency} />
+                    </span>
+                  </div>
+                  <div>
+                    <span className="text-[10px] text-muted uppercase block">Dest</span>
+                    <span className="font-semibold text-ink">
+                      <Currency amount={bid.destination_charges} currency={currency} />
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-mono text-muted">
+                  <span>
+                    Transit: <strong className="text-ink">{bid.transit_time_days}d</strong> • Validity:{' '}
+                    <strong className="text-ink">{bid.quote_validity_days}d</strong>
+                  </span>
+                  <span>
+                    {new Date(bid.submitted_at).toISOString().replace('T', ' ').substring(0, 19)} UTC
+                  </span>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      ) : (
+        /* Table */
+        <div className="overflow-x-auto border border-hairline rounded bg-surface shadow-subtle">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
             <tr className="border-b border-hairline bg-bg/60 font-mono text-muted uppercase tracking-wider">
@@ -106,6 +170,7 @@ export const BidHistoryTab: React.FC<BidHistoryTabProps> = ({
           </tbody>
         </table>
       </div>
+      )}
     </div>
   );
 };

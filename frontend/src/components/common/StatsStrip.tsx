@@ -14,14 +14,14 @@ export const StatsStrip: React.FC<StatsStripProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`grid grid-cols-2 md:grid-cols-4 gap-3 ${className}`}>
+    <div className={`grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3 ${className}`}>
       {/* Metric 1: Total Bids */}
-      <div className="bg-surface p-3.5 rounded border border-hairline shadow-subtle">
+      <div className="bg-surface p-3 sm:p-3.5 rounded border border-hairline shadow-subtle">
         <span className="text-[11px] font-mono text-muted uppercase tracking-wider block">
           Total Bids
         </span>
         <div className="mt-1 flex items-baseline space-x-1.5">
-          <span className="text-2xl font-serif font-bold text-ink tabular-nums">
+          <span className="text-xl sm:text-2xl font-serif font-bold text-ink tabular-nums">
             {stats.total_bids}
           </span>
           <span className="text-xs text-muted font-mono">quotes</span>
@@ -29,12 +29,12 @@ export const StatsStrip: React.FC<StatsStripProps> = ({
       </div>
 
       {/* Metric 2: Participating Suppliers */}
-      <div className="bg-surface p-3.5 rounded border border-hairline shadow-subtle">
+      <div className="bg-surface p-3 sm:p-3.5 rounded border border-hairline shadow-subtle">
         <span className="text-[11px] font-mono text-muted uppercase tracking-wider block">
           Carriers Active
         </span>
-        <div className="mt-1 flex items-baseline space-x-1.5">
-          <span className="text-2xl font-serif font-bold text-ink tabular-nums">
+        <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
+          <span className="text-xl sm:text-2xl font-serif font-bold text-ink tabular-nums">
             {stats.participating_suppliers}
           </span>
           <span className="text-xs text-muted font-mono">
@@ -44,12 +44,12 @@ export const StatsStrip: React.FC<StatsStripProps> = ({
       </div>
 
       {/* Metric 3: Extensions Triggered */}
-      <div className="bg-surface p-3.5 rounded border border-hairline shadow-subtle">
+      <div className="bg-surface p-3 sm:p-3.5 rounded border border-hairline shadow-subtle">
         <span className="text-[11px] font-mono text-muted uppercase tracking-wider block">
           Extensions
         </span>
-        <div className="mt-1 flex items-baseline space-x-1.5">
-          <span className="text-2xl font-serif font-bold text-ink tabular-nums">
+        <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
+          <span className="text-xl sm:text-2xl font-serif font-bold text-ink tabular-nums">
             {stats.extension_count}
           </span>
           <span className="text-xs text-muted font-mono">
@@ -59,14 +59,14 @@ export const StatsStrip: React.FC<StatsStripProps> = ({
       </div>
 
       {/* Metric 4: Price Improvement */}
-      <div className="bg-surface p-3.5 rounded border border-hairline shadow-subtle">
+      <div className="bg-surface p-3 sm:p-3.5 rounded border border-hairline shadow-subtle">
         <span className="text-[11px] font-mono text-muted uppercase tracking-wider block">
           Price Improvement
         </span>
         <div className="mt-1">
           {stats.price_improvement_pct && parseFloat(stats.price_improvement_pct) > 0 ? (
-            <div className="flex items-baseline space-x-1.5">
-              <span className="text-2xl font-serif font-bold text-accent-green tabular-nums">
+            <div className="flex flex-wrap items-baseline gap-x-1.5">
+              <span className="text-xl sm:text-2xl font-serif font-bold text-accent-green tabular-nums">
                 -{stats.price_improvement_pct}%
               </span>
               <span className="text-xs text-accent-green font-mono">

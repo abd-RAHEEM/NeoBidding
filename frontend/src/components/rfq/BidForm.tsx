@@ -114,8 +114,8 @@ export const BidForm: React.FC<BidFormProps> = ({
   };
 
   return (
-    <div className={`bg-surface border border-hairline rounded p-5 shadow-subtle ${className}`}>
-      <div className="flex items-center justify-between border-b border-hairline pb-3 mb-4">
+    <div className={`bg-surface border border-hairline rounded p-4 sm:p-5 shadow-subtle ${className}`}>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-hairline pb-3 mb-4">
         <div>
           <h3 className="text-sm font-serif font-bold text-ink tracking-wide uppercase">
             Submit Carrier Quote
@@ -125,7 +125,7 @@ export const BidForm: React.FC<BidFormProps> = ({
           </p>
         </div>
         {!isActive && (
-          <span className="text-xs font-mono font-semibold text-accent-brick uppercase px-2 py-0.5 rounded bg-accent-brick/10 border border-accent-brick/20">
+          <span className="self-start sm:self-auto text-xs font-mono font-semibold text-accent-brick uppercase px-2 py-0.5 rounded bg-accent-brick/10 border border-accent-brick/20 shrink-0">
             Bidding Inactive
           </span>
         )}
@@ -155,7 +155,7 @@ export const BidForm: React.FC<BidFormProps> = ({
           </select>
 
           {/* Supplier's Current Status */}
-          <div className="mt-1.5 flex items-center justify-between text-xs font-mono px-2 py-1 bg-bg/50 rounded border border-hairline/60">
+          <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-xs font-mono px-2 py-1.5 sm:py-1 bg-bg/50 rounded border border-hairline/60">
             <span className="text-muted">Carrier Current Best:</span>
             {currentBestBid ? (
               <span className="font-semibold text-ink">
@@ -254,7 +254,7 @@ export const BidForm: React.FC<BidFormProps> = ({
         </div>
 
         {/* Total Price Box */}
-        <div className="p-3 bg-bg rounded border border-hairline flex items-center justify-between">
+        <div className="p-3 bg-bg rounded border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <span className="text-[11px] font-mono text-muted uppercase block">
               Calculated Total Quote Price
@@ -264,7 +264,7 @@ export const BidForm: React.FC<BidFormProps> = ({
             </div>
           </div>
           {currentBestTotal !== null && (
-            <div className="text-right">
+            <div className="text-left sm:text-right">
               {isLowerThanBest ? (
                 <span className="text-xs font-mono font-semibold text-accent-green">
                   ✓ Valid lower quote

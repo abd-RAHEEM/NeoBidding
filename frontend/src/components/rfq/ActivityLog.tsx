@@ -63,7 +63,7 @@ export const ActivityLog: React.FC<ActivityLogProps> = ({
 
   return (
     <div className={`bg-surface border border-hairline rounded p-4 shadow-subtle ${className}`}>
-      <div className="flex items-center justify-between mb-3 border-b border-hairline pb-2">
+      <div className="flex flex-wrap items-center justify-between gap-1 mb-3 border-b border-hairline pb-2">
         <h4 className="text-xs font-mono font-bold text-ink uppercase tracking-wider">
           Audit Trail & Activity Log
         </h4>
@@ -90,8 +90,8 @@ export const ActivityLog: React.FC<ActivityLogProps> = ({
                     : 'bg-bg/40 border-hairline/60'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                     {getEventBadge(evt.event_type)}
                     <span className="text-muted text-[11px]">{formatUtc(evt.occurred_at)}</span>
                   </div>

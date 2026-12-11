@@ -2,6 +2,7 @@ import React from 'react';
 import type { SupplierRanking, Currency as CurrencyType } from '../../api/types';
 import { Currency } from '../common/Currency';
 import { Badge } from '../common/Badge';
+import { useIsMobile } from '../../hooks/useIsMobile';
 
 interface SupplierRankingTabProps {
   rankings: SupplierRanking[];
@@ -12,6 +13,115 @@ export const SupplierRankingTab: React.FC<SupplierRankingTabProps> = ({
   rankings,
   currency,
 }) => {
+  const isMobile = useIsMobile();
+
+  if (isMobile) {
+    return (
+      <div className="space-y-2.5">
+        {(rankings || []).map((row: any) => {
+          const hasBid = !row.no_bid && (row.total_price !== null && row.total_price !== undefined || row.best_bid);
+          if (!hasBid) {
+            return (
+              <div
+                key={row.supplier_id}
+                className="p-3.5 rounded border border-hairline bg-surface/60 opacity-60"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-medium text-sm text-muted truncate">
+                      {row.supplier_name || row.carrier_name}
+                    </div>
+                    {row.supplier_code && (
+                      <div className="text-[10px] font-mono text-muted/80">{row.supplier_code}</div>
+                    )}
+                  </div>
+                  <span className="text-[11px] font-mono italic text-muted shrink-0">
+                    No bid yet (Invited)
+                  </span>
+                </div>
+              </div>
+            );
+          }
+
+          const bid = row.best_bid || row;
+          const isL1 = row.rank === 1 || row.is_l1;
+
+          return (
+            <div
+              key={row.supplier_id}
+              className={`p-3.5 rounded border shadow-subtle space-y-2.5 ${
+                isL1
+                  ? 'border-accent-green/40 bg-accent-green/[0.04]'
+                  : 'border-hairline bg-surface'
+              }`}
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 mb-1 flex-wrap">
+                    {isL1 ? (
+                      <Badge variant="l1" className="text-[10px]">
+                        L1
+                      </Badge>
+                    ) : (
+                      <span className="text-xs font-mono font-bold text-muted">#{row.rank}</span>
+                    )}
+                    {isL1 && (
+                      <span className="text-accent-green text-[10px] font-mono font-bold">
+                        ★ LOWEST
+                      </span>
+                    )}
+                  </div>
+                  <div className="font-semibold text-sm text-ink break-words">
+                    {row.supplier_name}
+                  </div>
+                  {row.supplier_code && (
+                    <div className="text-[10px] font-mono text-muted">{row.supplier_code}</div>
+                  )}
+                </div>
+
+                <div className="text-right shrink-0">
+                  <span className="text-[10px] font-mono text-muted uppercase block">Total</span>
+                  <span className={`font-mono font-bold text-base ${isL1 ? 'text-accent-green' : 'text-ink'}`}>
+                    <Currency amount={bid.total_price} currency={currency} />
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 p-2 rounded bg-bg/50 border border-hairline/60 text-[11px] font-mono">
+                <div>
+                  <span className="text-[10px] text-muted uppercase block">Freight</span>
+                  <span className="font-semibold text-ink">
+                    <Currency amount={bid.freight_charges} currency={currency} />
+                  </span>
+                </div>
+                <div>
+                  <span className="text-[10px] text-muted uppercase block">Origin</span>
+                  <span className="font-semibold text-ink">
+                    <Currency amount={bid.origin_charges} currency={currency} />
+                  </span>
+                </div>
+                <div>
+                  <span className="text-[10px] text-muted uppercase block">Dest</span>
+                  <span className="font-semibold text-ink">
+                    <Currency amount={bid.destination_charges} currency={currency} />
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between text-[11px] font-mono text-muted">
+                <span>
+                  Transit: <strong className="text-ink">{bid.transit_time_days}d</strong> • Validity:{' '}
+                  <strong className="text-ink">{bid.quote_validity_days}d</strong>
+                </span>
+                <span>{new Date(bid.submitted_at).toTimeString().substring(0, 8)} UTC</span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+
   return (
     <div className="overflow-x-auto border border-hairline rounded bg-surface shadow-subtle">
       <table className="w-full text-left border-collapse text-xs">

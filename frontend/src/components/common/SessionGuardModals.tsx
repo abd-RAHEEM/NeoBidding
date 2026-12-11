@@ -36,11 +36,11 @@ export const SessionGuardModals: React.FC = () => {
         aria-modal="true"
         aria-labelledby="welcome-modal-title"
       >
-        <div className="w-full max-w-2xl bg-surface border border-hairline rounded-lg shadow-2xl overflow-hidden">
+        <div className="w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-surface border border-hairline rounded-lg shadow-2xl">
           {/* Top Accent Strip */}
-          <div className="h-1.5 w-full bg-gradient-to-r from-accent-orange via-accent-amber to-accent-green" />
+          <div className="h-1.5 w-full bg-gradient-to-r from-accent-orange via-accent-amber to-accent-green sticky top-0 z-10" />
 
-          <div className="p-6 sm:p-8 space-y-6">
+          <div className="p-4 sm:p-8 space-y-5 sm:space-y-6">
             {/* Header */}
             <div className="space-y-2">
               <div className="inline-flex items-center space-x-2 px-2.5 py-1 rounded-full bg-ink/5 border border-hairline">
@@ -190,9 +190,9 @@ export const SessionGuardModals: React.FC = () => {
         aria-modal="true"
         aria-labelledby="warning-modal-title"
       >
-        <div className="w-full max-w-md bg-surface border-2 border-accent-brick/60 rounded-lg shadow-2xl overflow-hidden">
-          <div className="h-1.5 w-full bg-accent-brick" />
-          <div className="p-6 space-y-4">
+        <div className="w-full max-w-md max-h-[92vh] overflow-y-auto bg-surface border-2 border-accent-brick/60 rounded-lg shadow-2xl">
+          <div className="h-1.5 w-full bg-accent-brick sticky top-0 z-10" />
+          <div className="p-5 sm:p-6 space-y-4">
             <div className="flex items-center space-x-2.5 text-accent-brick">
               <ShieldAlert className="w-5 h-5" />
               <span className="text-xs font-mono uppercase tracking-wider font-bold">
@@ -240,9 +240,9 @@ export const SessionGuardModals: React.FC = () => {
         aria-modal="true"
         aria-labelledby="expired-modal-title"
       >
-        <div className="w-full max-w-lg bg-surface border border-hairline rounded-lg shadow-2xl overflow-hidden">
-          <div className="h-1.5 w-full bg-accent-brick" />
-          <div className="p-6 sm:p-8 space-y-5">
+        <div className="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface border border-hairline rounded-lg shadow-2xl">
+          <div className="h-1.5 w-full bg-accent-brick sticky top-0 z-10" />
+          <div className="p-5 sm:p-8 space-y-5">
             <div className="inline-flex items-center space-x-2 px-2.5 py-1 rounded-full bg-accent-brick/10 border border-accent-brick/20">
               <Clock className="w-3.5 h-3.5 text-accent-brick" />
               <span className="text-[11px] font-mono uppercase tracking-wider text-accent-brick font-semibold">

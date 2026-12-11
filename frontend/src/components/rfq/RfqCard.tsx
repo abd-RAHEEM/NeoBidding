@@ -27,22 +27,22 @@ export const RfqCard: React.FC<RfqCardProps> = ({ rfq }) => {
       className="block bg-surface border border-hairline rounded p-4 shadow-subtle hover:border-ink/40 transition-all hover:shadow-card group"
     >
       {/* Top Header */}
-      <div className="flex items-start justify-between gap-3 mb-2.5">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3 mb-2.5">
+        <div className="min-w-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 mb-1 flex-wrap">
             <span className="font-mono text-xs font-semibold text-muted">
               {rfq.reference_id}
             </span>
             <Badge status={rfq.status} />
             <Badge mode={auctionType} />
           </div>
-          <h3 className="font-serif text-lg font-bold text-ink group-hover:text-accent-orange transition-colors">
+          <h3 className="font-serif text-lg font-bold text-ink group-hover:text-accent-orange transition-colors break-words">
             {rfq.name}
           </h3>
         </div>
 
         {/* Live Countdown */}
-        <div className="text-right">
+        <div className="text-left sm:text-right shrink-0">
           <Countdown
             targetTime={rfq.current_close_time}
             startTime={rfq.bid_start_time}
@@ -94,7 +94,7 @@ export const RfqCard: React.FC<RfqCardProps> = ({ rfq }) => {
       </div>
 
       {/* Bottom Footer Details */}
-      <div className="flex items-center justify-between text-[11px] font-mono text-muted pt-1">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-muted pt-1">
         <span>
           Start: {formatUtc(rfq.bid_start_time)}
         </span>

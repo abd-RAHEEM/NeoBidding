@@ -44,13 +44,13 @@ export const RfqFilter: React.FC<RfqFilterProps> = ({
       </div>
 
       {/* Status Pills */}
-      <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0">
+      <div className="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0 -mx-0.5 px-0.5">
         {statuses.map((s) => (
           <button
             key={s.value}
             type="button"
             onClick={() => onStatusChange(s.value)}
-            className={`px-3 py-1.5 rounded text-xs font-mono transition-all whitespace-nowrap ${
+            className={`px-3 py-2 sm:py-1.5 rounded text-xs font-mono transition-all whitespace-nowrap shrink-0 ${
               status === s.value
                 ? 'bg-ink text-surface font-semibold shadow-sm'
                 : 'text-muted hover:text-ink hover:bg-bg'

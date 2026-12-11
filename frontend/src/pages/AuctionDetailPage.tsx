@@ -59,7 +59,7 @@ export const AuctionDetailPage: React.FC = () => {
   const cfg = rfq.british_config;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-6">
       {/* Top Breadcrumb & Status Bar */}
       <div>
         <Link
@@ -69,7 +69,7 @@ export const AuctionDetailPage: React.FC = () => {
           ← Back to Auctions Ledger
         </Link>
 
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-surface p-5 rounded border border-hairline shadow-subtle">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-surface p-4 sm:p-5 rounded border border-hairline shadow-subtle">
           <div>
             <div className="flex items-center gap-2 mb-1.5 flex-wrap">
               <span className="font-mono text-xs font-bold text-muted">
@@ -92,8 +92,8 @@ export const AuctionDetailPage: React.FC = () => {
           </div>
 
           {/* Countdown & Extension Status */}
-          <div className="flex items-center gap-4 border-t lg:border-t-0 pt-3 lg:pt-0 border-hairline">
-            <div className="text-right">
+          <div className="flex flex-wrap items-center justify-between sm:justify-start gap-3 sm:gap-4 border-t lg:border-t-0 pt-3 lg:pt-0 border-hairline">
+            <div className="text-left lg:text-right">
               <span className="text-[10px] font-mono text-muted uppercase block">
                 {rfq.status === 'SCHEDULED' ? 'Auction Opens In' : 'Bidding Closes In'}
               </span>
@@ -108,7 +108,7 @@ export const AuctionDetailPage: React.FC = () => {
             </div>
 
             {isBritish && rfq.stats.extension_count > 0 && (
-              <div className="px-3 py-1.5 rounded bg-accent-orange/10 border border-accent-orange/20 text-right">
+              <div className="px-3 py-1.5 rounded bg-accent-orange/10 border border-accent-orange/20 text-left lg:text-right">
                 <span className="text-[10px] font-mono text-accent-orange uppercase font-bold block">
                   Anti-Sniping Fired
                 </span>
@@ -141,11 +141,11 @@ export const AuctionDetailPage: React.FC = () => {
         <div className="lg:col-span-7 space-y-6">
           {/* Tabs Navigation */}
           <div>
-            <div className="flex items-center space-x-2 border-b border-hairline pb-2 mb-3">
+            <div className="flex items-center gap-2 border-b border-hairline pb-2 mb-3 overflow-x-auto">
               <button
                 type="button"
                 onClick={() => setActiveTab('RANKING')}
-                className={`px-3 py-1.5 rounded text-xs font-mono font-semibold transition-all ${
+                className={`flex-1 sm:flex-none px-3 py-2 sm:py-1.5 rounded text-xs font-mono font-semibold transition-all whitespace-nowrap ${
                   activeTab === 'RANKING'
                     ? 'bg-ink text-surface shadow-sm'
                     : 'text-muted hover:text-ink hover:bg-surface'
@@ -156,7 +156,7 @@ export const AuctionDetailPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActiveTab('HISTORY')}
-                className={`px-3 py-1.5 rounded text-xs font-mono font-semibold transition-all ${
+                className={`flex-1 sm:flex-none px-3 py-2 sm:py-1.5 rounded text-xs font-mono font-semibold transition-all whitespace-nowrap ${
                   activeTab === 'HISTORY'
                     ? 'bg-ink text-surface shadow-sm'
                     : 'text-muted hover:text-ink hover:bg-surface'
